@@ -1,0 +1,10 @@
+[Unit]
+Description=Detector de cola de recibos del monitor
+
+[Path]
+PathExists=/home/director/.local/state/devin-blackbox/probe-request.json
+PathExistsGlob=/home/director/.local/state/devin-blackbox/agent-inbox/*.json
+Unit=devin-probe.service
+
+[Install]
+WantedBy=default.target

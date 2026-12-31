@@ -1,0 +1,10 @@
+[Unit]
+Description=Resumen diario a las 09 hora Montevideo
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 America/Montevideo
+Persistent=true
+Unit=devin-daily.service
+
+[Install]
+WantedBy=timers.target

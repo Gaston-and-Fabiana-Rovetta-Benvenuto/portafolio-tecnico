@@ -1,0 +1,26 @@
+[Unit]
+Description=Agente de recibos de finalizacion y pruebas aisladas
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/director/.config/devin/blackbox/agent_receipts.py
+WorkingDirectory=/home/director/.local/state/devin-blackbox
+Slice=background.slice
+Restart=no
+TimeoutStartSec=210
+TimeoutStopSec=10
+KillMode=control-group
+UMask=0077
+Nice=10
+CPUQuota=50%
+MemoryHigh=768M
+MemoryMax=1G
+TasksMax=128
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/director/.local/state/devin-blackbox /home/director/.local/share/devin /home/director/.cache/devin
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal

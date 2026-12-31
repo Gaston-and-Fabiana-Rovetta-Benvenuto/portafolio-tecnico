@@ -1,0 +1,19 @@
+[Unit]
+Description=Seguimiento diario de calculos y bloqueos
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/director/.config/devin/blackbox/daily_followup.py
+Slice=background.slice
+UMask=0077
+CPUQuota=10%
+MemoryMax=128M
+TimeoutStartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/director/.local/state/devin-blackbox
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,30 @@
+[Unit]
+Description=Control termico y RAM para trabajos MTM identificados
+Wants=mtm.slice
+After=mtm.slice
+
+[Service]
+Type=notify
+WatchdogSec=30s
+TimeoutStartSec=30s
+ExecStart=/usr/bin/python3 /home/director/.config/devin/blackbox/batch_guard.py run
+Slice=background.slice
+Restart=on-failure
+RestartSec=5
+UMask=0077
+Nice=5
+CPUQuota=5%
+MemoryMax=128M
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/director/.local/state/devin-blackbox
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+TimeoutStopSec=25s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

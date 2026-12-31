@@ -1,0 +1,13 @@
+[Unit]
+Description=Presupuesto agregado para calculos MTM aislados
+
+[Slice]
+CPUAccounting=yes
+CPUQuota=200%
+CPUWeight=10
+MemoryAccounting=yes
+MemoryHigh=3G
+MemoryMax=4G
+MemorySwapMax=1G
+TasksMax=256
+IOWeight=10

@@ -1,0 +1,26 @@
+[Unit]
+Description=Caja negra externa de procesos y memoria de Devin
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/director/.config/devin/blackbox/monitor.py
+Slice=background.slice
+Restart=on-failure
+RestartSec=5
+UMask=0077
+Nice=10
+CPUQuota=5%
+MemoryHigh=64M
+MemoryMax=128M
+TasksMax=16
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/director/.local/state/devin-blackbox
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target
